@@ -70,7 +70,9 @@ public class PlayerController2 : NetworkBehaviour
 
 
 
-
+    [Header("Player Respawn")]
+    [SerializeField]
+    int lowCellingRespawn;
 
 
     //Direction and movement tracking
@@ -313,20 +315,11 @@ public class PlayerController2 : NetworkBehaviour
 
         PlayerMovement();
 
-        if (playerIsDead || GetOtherPlayer() == null || GetOtherPlayer().playerIsDead)
-        {
-            Death();
-        }
+        
 
        
-    }
 
-    private void FixedUpdate()
-    {
-        if(!IsOwner)
-        {
-            return;
-        }
+       
 
 
         if (GetOtherPlayer() != null)
@@ -334,6 +327,27 @@ public class PlayerController2 : NetworkBehaviour
             CheckIfPlayersToFarApart();
 
         }
+    }
+
+  
+    private void FixedUpdate()
+    {
+        if (!IsServer)
+        {
+            return;
+        }
+
+        print("Server");
+
+        if (playerIsDead || GetOtherPlayer() == null || GetOtherPlayer().playerIsDead)
+        {
+            PlayerRespawn();
+        }
+
+        CheckIfPlayerRespawn();
+
+
+
     }
 
     private void LateUpdate()
@@ -659,16 +673,34 @@ public class PlayerController2 : NetworkBehaviour
         }
     }
 
-
-    void Death()
+    void CheckIfPlayerRespawn()
     {
         PlayerController2 other = GetOtherPlayer();
-        if(other != null)
+        if (other == null)
         {
-            transform.position = respawnPoint.transform.position;
-            other.transform.position = respawnPoint.transform.position;
+            return;
+        }
+
+        if(transform.position.y < -10 || other.transform.position.y < -10)
+        {
+            PlayerRespawn();
+        }
+    }
+
+
+    void PlayerRespawn()
+    {
+        if (!IsServer)
+        {
+            return;
+        }
+        PlayerController2 p1 = GetOtherPlayer();
+        PlayerController2 p2 = GetOtherPlayer();
+        if(p1 != null && p2 != null)
+        {
+            
+            p1.transform.position = respawnPoint.transform.position;
+            p2.transform.position = respawnPoint.transform.position;
         }
     }
 }
-
-

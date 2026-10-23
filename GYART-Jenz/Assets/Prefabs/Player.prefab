@@ -405,6 +405,7 @@ MonoBehaviour:
   chainMaterial: {fileID: 0}
   chainColor: {r: 0.75, g: 0.75, b: 0.8, a: 1}
   chainTautColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  lowCellingRespawn: -10
   playerIsDead: 0
 --- !u!1 &6898171621696453921
 GameObject:

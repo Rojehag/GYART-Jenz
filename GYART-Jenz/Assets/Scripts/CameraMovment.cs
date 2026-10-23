@@ -18,7 +18,7 @@ public class CameraMovment : NetworkBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         
 
@@ -47,7 +47,7 @@ public class CameraMovment : NetworkBehaviour
             return;
         }
 
-        if(player1Position.x - p1.transform.position.x < shakingDistance || player1Position.x - p1.transform.position.x > -shakingDistance
+       /* if(player1Position.x - p1.transform.position.x < shakingDistance || player1Position.x - p1.transform.position.x > -shakingDistance
             || player1Position.y - p1.transform.position.y < shakingDistance || player1Position.y - p1.transform.position.y > -shakingDistance)
         {
             if (player2Position.x - p2.transform.position.x < shakingDistance || player2Position.x - p2.transform.position.x > -shakingDistance
@@ -55,7 +55,7 @@ public class CameraMovment : NetworkBehaviour
             {
                 return;
             }
-        }
+        }*/
 
         player1Position = p1.transform.position;
 
