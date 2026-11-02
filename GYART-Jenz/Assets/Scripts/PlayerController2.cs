@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using Unity.VisualScripting;
@@ -68,7 +69,13 @@ public class PlayerController2 : NetworkBehaviour
     [SerializeField]
     Color chainTautColor = new Color(1f, 0.35f, 0.35f, 1f);
 
+    
 
+    NetworkVariable<bool> chainActive = new NetworkVariable<bool>(
+        true,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
     [Header("Player Respawn")]
     [SerializeField]
@@ -92,7 +99,11 @@ public class PlayerController2 : NetworkBehaviour
 
     GameObject respawnPoint;
 
-    public bool playerIsDead = false;
+    public NetworkVariable<bool> playerIsDead = new NetworkVariable<bool>(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
 
 
@@ -315,12 +326,6 @@ public class PlayerController2 : NetworkBehaviour
 
         PlayerMovement();
 
-        
-
-       
-
-       
-
 
         if (GetOtherPlayer() != null)
         {
@@ -339,9 +344,16 @@ public class PlayerController2 : NetworkBehaviour
 
         print("Server");
 
-        if (playerIsDead || GetOtherPlayer() == null || GetOtherPlayer().playerIsDead)
+        if (playerIsDead.Value || GetOtherPlayer() == null || GetOtherPlayer().playerIsDead.Value)
         {
             PlayerRespawn();
+
+            playerIsDead.Value = false;
+            if(GetOtherPlayer() != null)
+            {
+                GetOtherPlayer().playerIsDead.Value = false;
+            }
+           
         }
 
         CheckIfPlayerRespawn();
@@ -481,6 +493,10 @@ public class PlayerController2 : NetworkBehaviour
             return;
         }
 
+        if(!chainActive.Value)
+        {
+            return;
+        }
 
         if (GetChainLength() >= chainMaxLength)
         {
@@ -683,24 +699,79 @@ public class PlayerController2 : NetworkBehaviour
 
         if(transform.position.y < -10 || other.transform.position.y < -10)
         {
+            chainActive.Value = false;
             PlayerRespawn();
         }
     }
 
-
+    [Rpc(SendTo.Server)]
+    private void MoveClientRpc()
+    {
+        MoveThePlayerRpc();
+    }
+    [Rpc(SendTo.Everyone)]
+    private void MoveThePlayerRpc()
+    {
+        transform.Translate(respawnPoint.transform.position);
+        print("hello");
+    }
     void PlayerRespawn()
+    {
+        if (!IsServer || respawnPoint == null) return;
+
+        MoveClientRpc();
+
+        foreach (PlayerController2 player in Players)
+        {
+            if (player == null) continue;
+
+            // Flytta spelaren
+            player.transform.position = respawnPoint.transform.position;
+
+            // Nollställ fall- och rörelsehastighet
+            if (player.rigidbody != null)
+            {
+                player.rigidbody.linearVelocity = Vector2.zero;
+            }
+        }
+
+        // Återställ dödsstatus på servern
+        playerIsDead.Value = false;
+
+        StartCoroutine(PlayerRespawnCoroutine());
+    }
+
+   /* void PlayerRespawn()
     {
         if (!IsServer)
         {
             return;
         }
-        PlayerController2 p1 = GetOtherPlayer();
+        PlayerController2 p1 = this;
         PlayerController2 p2 = GetOtherPlayer();
-        if(p1 != null && p2 != null)
+        if(p1 != null && p2 != null && p1 != p2)
         {
             
+            //Flyttar båda spelarna till respawn-punkten och nollställer deras hastighet
+            p2.GetComponent<Collider2D>().enabled = false; // Disable the collider to prevent immediate collision
+            p1.rigidbody.linearVelocity = Vector2.zero;
             p1.transform.position = respawnPoint.transform.position;
+            p2.rigidbody.linearVelocity = Vector2.zero;
             p2.transform.position = respawnPoint.transform.position;
+            
+
+            StartCoroutine(PlayerRespawnCoroutine(p2));
         }
+    }*/
+
+    IEnumerator PlayerRespawnCoroutine()
+    {
+        if(!IsServer)
+        {
+            yield break;
+        }
+        yield return new WaitForSeconds(2f); // Wait for 2 seconds
+        chainActive.Value = true;
+        //p2.GetComponent<Collider2D>().enabled = true;
     }
 }
