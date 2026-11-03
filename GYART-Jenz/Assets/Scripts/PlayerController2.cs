@@ -337,7 +337,7 @@ public class PlayerController2 : NetworkBehaviour
   
     private void FixedUpdate()
     {
-        if (!IsServer)
+        if (!IsOwner)
         {
             return;
         }
@@ -346,7 +346,7 @@ public class PlayerController2 : NetworkBehaviour
 
         if (playerIsDead.Value || GetOtherPlayer() == null || GetOtherPlayer().playerIsDead.Value)
         {
-            PlayerRespawn();
+            MoveClientRpc();
 
             playerIsDead.Value = false;
             if(GetOtherPlayer() != null)
@@ -699,8 +699,8 @@ public class PlayerController2 : NetworkBehaviour
 
         if(transform.position.y < -10 || other.transform.position.y < -10)
         {
-            chainActive.Value = false;
-            PlayerRespawn();
+
+            MoveThePlayerRpc();
         }
     }
 
@@ -709,69 +709,28 @@ public class PlayerController2 : NetworkBehaviour
     {
         MoveThePlayerRpc();
     }
-    [Rpc(SendTo.Everyone)]
+    [Rpc(SendTo.ClientsAndHost)]
     private void MoveThePlayerRpc()
     {
-        transform.Translate(respawnPoint.transform.position);
-        print("hello");
+        StartCoroutine(PlayerRespawn());
     }
-    void PlayerRespawn()
+    
+
+    IEnumerator PlayerRespawn()
     {
-        if (!IsServer || respawnPoint == null) return;
-
-        MoveClientRpc();
-
-        foreach (PlayerController2 player in Players)
-        {
-            if (player == null) continue;
-
-            // Flytta spelaren
-            player.transform.position = respawnPoint.transform.position;
-
-            // Nollställ fall- och rörelsehastighet
-            if (player.rigidbody != null)
-            {
-                player.rigidbody.linearVelocity = Vector2.zero;
-            }
-        }
-
-        // Återställ dödsstatus på servern
-        playerIsDead.Value = false;
-
-        StartCoroutine(PlayerRespawnCoroutine());
-    }
-
-   /* void PlayerRespawn()
-    {
-        if (!IsServer)
-        {
-            return;
-        }
+        yield return new WaitForSeconds(1f);
         PlayerController2 p1 = this;
-        PlayerController2 p2 = GetOtherPlayer();
-        if(p1 != null && p2 != null && p1 != p2)
+        
+        if(p1 != null)
         {
             
-            //Flyttar båda spelarna till respawn-punkten och nollställer deras hastighet
-            p2.GetComponent<Collider2D>().enabled = false; // Disable the collider to prevent immediate collision
+            //Flyttar båda spelarna till respawn-punkten och nollställer deras 
             p1.rigidbody.linearVelocity = Vector2.zero;
             p1.transform.position = respawnPoint.transform.position;
-            p2.rigidbody.linearVelocity = Vector2.zero;
-            p2.transform.position = respawnPoint.transform.position;
-            
+            print("P1:" + p1.transform.position);
 
-            StartCoroutine(PlayerRespawnCoroutine(p2));
         }
-    }*/
-
-    IEnumerator PlayerRespawnCoroutine()
-    {
-        if(!IsServer)
-        {
-            yield break;
-        }
-        yield return new WaitForSeconds(2f); // Wait for 2 seconds
-        chainActive.Value = true;
-        //p2.GetComponent<Collider2D>().enabled = true;
     }
+
+    
 }

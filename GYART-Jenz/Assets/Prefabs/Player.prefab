@@ -406,7 +406,11 @@ MonoBehaviour:
   chainColor: {r: 0.75, g: 0.75, b: 0.8, a: 1}
   chainTautColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   lowCellingRespawn: -10
-  playerIsDead: 0
+  playerIsDead:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
 --- !u!1 &6898171621696453921
 GameObject:
   m_ObjectHideFlags: 0
