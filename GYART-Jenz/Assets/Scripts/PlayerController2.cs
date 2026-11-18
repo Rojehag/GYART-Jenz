@@ -115,6 +115,9 @@ public class PlayerController2 : NetworkBehaviour
     //SpriteRenderer
     SpriteRenderer spriteRenderer;
 
+    //Animator
+    Animator animator;
+
 
     //List of player tracking
 
@@ -157,6 +160,7 @@ public class PlayerController2 : NetworkBehaviour
         rigidbody = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         respawnPoint = GameObject.FindGameObjectWithTag("SpawnPoint");
+        animator = GetComponentInChildren<Animator>();
 
         if (transform.childCount > 1)
         {
@@ -376,12 +380,33 @@ public class PlayerController2 : NetworkBehaviour
         if (Input.GetKey(KeyCode.A))
         {
             moveInput = -1f;
-
+            // Handle walking animation and sprite flipping
+            if (animator != null && spriteRenderer != null)
+            {
+                animator.SetBool("IsRunning", true);
+                spriteRenderer.flipX = true;
+            }
         }
         else if (Input.GetKey(KeyCode.D))
         {
             moveInput = 1f;
+            // Handle walking animation and sprite flipping
+            if (animator != null && spriteRenderer != null)
+            {
+                animator.SetBool("IsRunning", true);
+                spriteRenderer.flipX = false;
+            }
         }
+        else
+        {
+            // No movement input
+            if (animator != null)
+            {
+                animator.SetBool("IsRunning", false);
+            }
+        }
+
+
 
         currentInputX = moveInput;
 
@@ -408,7 +433,13 @@ public class PlayerController2 : NetworkBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space) && GroundCheck())
         {
+            // Jumping logic
+            if (animator != null)
+            {
+                animator.SetBool("IsJumping", true);
+            }
             PlayerJump();
+
         }
 
 
@@ -432,6 +463,12 @@ public class PlayerController2 : NetworkBehaviour
     void PlayerJump()
     {
         rigidbody.AddForce(new Vector2(0, jumpForce), ForceMode2D.Impulse);
+
+        // Reset the jump animation after a short delay
+        if (animator != null)
+        {
+            animator.SetBool("IsJumping", false);
+        }
     }
 
     //Bool to check if the player is on the ground or not
