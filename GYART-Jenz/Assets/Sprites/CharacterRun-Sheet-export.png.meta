@@ -1,28 +1,28 @@
 fileFormatVersion: 2
-guid: 47dc68855f9448e4fab7c124482515a0
+guid: 25a09aae642c4d94e9cbf6d993963c15
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1354919411753312675
-    second: CharacterRun-Sheet_0
+      213: -5636812112154339907
+    second: CharacterRun-Sheet-export_0
   - first:
-      213: -721538897347067468
-    second: CharacterRun-Sheet_1
+      213: 362561239069986911
+    second: CharacterRun-Sheet-export_1
   - first:
-      213: 6909598376036330205
-    second: CharacterRun-Sheet_2
+      213: -1463529640812615471
+    second: CharacterRun-Sheet-export_2
   - first:
-      213: 1933618630213345258
-    second: CharacterRun-Sheet_3
+      213: 3609527070544830161
+    second: CharacterRun-Sheet-export_3
   - first:
-      213: 2781837673121727463
-    second: CharacterRun-Sheet_4
+      213: -5735268773396744705
+    second: CharacterRun-Sheet-export_4
   - first:
-      213: 3077007793856221537
-    second: CharacterRun-Sheet_5
+      213: 6979532359208988428
+    second: CharacterRun-Sheet-export_5
   - first:
-      213: -3727276316352445493
-    second: CharacterRun-Sheet_6
+      213: -3026090626288654379
+    second: CharacterRun-Sheet-export_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -144,7 +144,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CharacterRun-Sheet_0
+      name: CharacterRun-Sheet-export_0
       rect:
         serializedVersion: 2
         x: 15
@@ -159,14 +159,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3a166dcb604adc210800000000000000
-      internalID: 1354919411753312675
+      spriteID: db5db65cf3506c1b0800000000000000
+      internalID: -5636812112154339907
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CharacterRun-Sheet_1
+      name: CharacterRun-Sheet-export_1
       rect:
         serializedVersion: 2
         x: 83
@@ -181,14 +181,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4b1400c12349cf5f0800000000000000
-      internalID: -721538897347067468
+      spriteID: f509718a683180500800000000000000
+      internalID: 362561239069986911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CharacterRun-Sheet_2
+      name: CharacterRun-Sheet-export_2
       rect:
         serializedVersion: 2
         x: 151
@@ -203,14 +203,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ddae2484d13d3ef50800000000000000
-      internalID: 6909598376036330205
+      spriteID: 1d8eb19bb8f70bbe0800000000000000
+      internalID: -1463529640812615471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CharacterRun-Sheet_3
+      name: CharacterRun-Sheet-export_3
       rect:
         serializedVersion: 2
         x: 216
@@ -225,14 +225,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aef91f046e795da10800000000000000
-      internalID: 1933618630213345258
+      spriteID: 1de1bfe1fbd971230800000000000000
+      internalID: 3609527070544830161
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CharacterRun-Sheet_4
+      name: CharacterRun-Sheet-export_4
       rect:
         serializedVersion: 2
         x: 278
@@ -247,14 +247,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7e34839ff921b9620800000000000000
-      internalID: 2781837673121727463
+      spriteID: ff5fb46ff6b3860b0800000000000000
+      internalID: -5735268773396744705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CharacterRun-Sheet_5
+      name: CharacterRun-Sheet-export_5
       rect:
         serializedVersion: 2
         x: 341
@@ -269,14 +269,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16198eb294ab3ba20800000000000000
-      internalID: 3077007793856221537
+      spriteID: c0feef893b74cd060800000000000000
+      internalID: 6979532359208988428
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CharacterRun-Sheet_6
+      name: CharacterRun-Sheet-export_6
       rect:
         serializedVersion: 2
         x: 403
@@ -291,8 +291,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bc3061030fd064cc0800000000000000
-      internalID: -3727276316352445493
+      spriteID: 5d7ece9bb9a2106d0800000000000000
+      internalID: -3026090626288654379
       vertices: []
       indices: 
       edges: []
@@ -301,7 +301,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: a5701ee171a97b9429fadd514ff0aa01
+    spriteID: 6f1c77e44ba9b634e931c5f614261a17
     internalID: 0
     vertices: []
     indices: 
@@ -313,13 +313,13 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      CharacterRun-Sheet_0: 1354919411753312675
-      CharacterRun-Sheet_1: -721538897347067468
-      CharacterRun-Sheet_2: 6909598376036330205
-      CharacterRun-Sheet_3: 1933618630213345258
-      CharacterRun-Sheet_4: 2781837673121727463
-      CharacterRun-Sheet_5: 3077007793856221537
-      CharacterRun-Sheet_6: -3727276316352445493
+      CharacterRun-Sheet-export_0: -5636812112154339907
+      CharacterRun-Sheet-export_1: 362561239069986911
+      CharacterRun-Sheet-export_2: -1463529640812615471
+      CharacterRun-Sheet-export_3: 3609527070544830161
+      CharacterRun-Sheet-export_4: -5735268773396744705
+      CharacterRun-Sheet-export_5: 6979532359208988428
+      CharacterRun-Sheet-export_6: -3026090626288654379
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

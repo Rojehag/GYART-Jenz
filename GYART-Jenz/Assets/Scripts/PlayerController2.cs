@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+[RequireComponent(typeof(Timer))]
 public class PlayerController2 : NetworkBehaviour
 {
     //Object for groundCheck
@@ -117,6 +118,12 @@ public class PlayerController2 : NetworkBehaviour
 
     //Animator
     Animator animator;
+
+    NetworkVariable<bool> SpriteFlip = new NetworkVariable<bool>(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
 
     //List of player tracking
@@ -359,11 +366,27 @@ public class PlayerController2 : NetworkBehaviour
             }
            
         }
+        else
+        {
+            StartTimerRpc();   
+        }
 
         CheckIfPlayerRespawn();
 
 
 
+    }
+
+    [Rpc(SendTo.Server)]
+    private void StartTimerRpc()
+    {
+        PlayerStartTimerRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayerStartTimerRpc()
+    {
+        GetComponent<Timer>().timerRunning.Value = true;
+        print("Timer started");
     }
 
     private void LateUpdate()
@@ -377,6 +400,12 @@ public class PlayerController2 : NetworkBehaviour
     {
         // Handle player movement input
         float moveInput = 0f;
+        // Reset the jump animation after a short delay
+        if (animator != null)
+        {
+            animator.SetBool("IsJumping", false);
+        }   
+
         if (Input.GetKey(KeyCode.A))
         {
             moveInput = -1f;
@@ -385,6 +414,7 @@ public class PlayerController2 : NetworkBehaviour
             {
                 animator.SetBool("IsRunning", true);
                 spriteRenderer.flipX = true;
+                flipSpriteRpc(true);
             }
         }
         else if (Input.GetKey(KeyCode.D))
@@ -395,6 +425,7 @@ public class PlayerController2 : NetworkBehaviour
             {
                 animator.SetBool("IsRunning", true);
                 spriteRenderer.flipX = false;
+                flipSpriteRpc(false);
             }
         }
         else
@@ -459,16 +490,23 @@ public class PlayerController2 : NetworkBehaviour
         }
     }
 
+    [Rpc(SendTo.Server)]
+    private void flipSpriteRpc(bool flipX)
+    {
+        flipPlayerSpriteRpc(flipX);
+    }
+    [Rpc(SendTo.ClientsAndHost)]
+    private void flipPlayerSpriteRpc(bool flipX) 
+    {
+        spriteRenderer.flipX = flipX;
+    }
+
     // Function to handle player jump
     void PlayerJump()
     {
         rigidbody.AddForce(new Vector2(0, jumpForce), ForceMode2D.Impulse);
 
-        // Reset the jump animation after a short delay
-        if (animator != null)
-        {
-            animator.SetBool("IsJumping", false);
-        }
+       
     }
 
     //Bool to check if the player is on the ground or not
