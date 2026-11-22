@@ -32,16 +32,19 @@ public class Timer : NetworkBehaviour
         if (timerRunning.Value)
         {
             timer += Time.deltaTime;
-            
+            print(timer);
         }
 
-        int minutes = (int)timer / 60;
-        int seconds = (int)timer % 60;
+     
 
         if (timerText != null)
         {
+            int minutes = Mathf.FloorToInt(timer / 60);
+            int seconds = Mathf.FloorToInt(timer % 60);
+
+            print(minutes + ":" + seconds);
             timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
-            print("´Putting upp text");
+            print("Putting upp text");
         }
     }
 

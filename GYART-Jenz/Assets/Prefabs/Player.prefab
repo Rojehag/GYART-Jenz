@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
+  m_Sprite: {fileID: 362561239069986911, guid: 25a09aae642c4d94e9cbf6d993963c15, type: 3}
   m_Color: {r: 1, g: 0.054901958, b: 0.8295345, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 8862187302763234892}
   - component: {fileID: 5786841821774997514}
   - component: {fileID: 2157659464517336490}
+  - component: {fileID: 7359408583107088971}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -216,8 +217,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.007745266}
-  m_Size: {x: 1, y: 2.0068874}
+  m_Offset: {x: -0.019928634, y: -0.02712977}
+  m_Size: {x: 0.78078485, y: 3.7705724}
   m_Direction: 0
 --- !u!114 &1472818440175393922
 MonoBehaviour:
@@ -231,7 +232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 123051381
+  GlobalObjectIdHash: 2931665094
   InScenePlacedSourceGlobalObjectIdHash: 2931665094
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -463,6 +464,25 @@ MonoBehaviour:
       Synchronize: 1
       ParameterType: 4
   AnimatorParametersExpanded: 0
+--- !u!114 &7359408583107088971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3279569990425386392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98d7459f63feef6429dd9245e5c8cf57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  ShowTopMostFoldoutHeaderGroup: 1
+  timerRunning:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  timerText: {fileID: 0}
 --- !u!1 &6898171621696453921
 GameObject:
   m_ObjectHideFlags: 0
