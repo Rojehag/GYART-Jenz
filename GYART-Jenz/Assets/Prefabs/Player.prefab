@@ -417,7 +417,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController2
   ShowTopMostFoldoutHeaderGroup: 1
   moveSpeed: 5
-  jumpForce: 10
+  jumpForce: 12
   chainMaxLength: 6
   maxOverstretch: 0.4
   chainPullStrength: 40
@@ -477,6 +477,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   ShowTopMostFoldoutHeaderGroup: 1
+  timer:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   timerRunning:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -508,7 +513,7 @@ Transform:
   m_GameObject: {fileID: 6898171621696453921}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.99, z: 0}
+  m_LocalPosition: {x: 0, y: -1.83, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

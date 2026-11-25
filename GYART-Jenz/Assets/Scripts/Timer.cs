@@ -1,52 +1,46 @@
 using System;
 using System.Runtime.InteropServices;
+using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
+
 public class Timer : NetworkBehaviour
 {
-    float timer = 0;
+    public NetworkVariable<float> timer = new NetworkVariable<float>(
+        0f,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
     public NetworkVariable<bool> timerRunning = new NetworkVariable<bool>(
         false,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server
-        );
+    );
 
-    
-    [SerializeField] private TMPro.TextMeshProUGUI timerText;
+    [SerializeField] private TextMeshProUGUI timerText;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
-            
-        
-        
+        timerText.text = "Bajen har bara 1 sm guld!";
     }
 
-    // Update is called once per frame
     void Update()
     {
-
-        if (timerRunning.Value)
+        // Endast servern får skriva till NetworkVariable
+        if (IsServer && timerRunning.Value)
         {
-            timer += Time.deltaTime;
-            print(timer);
+            timer.Value += Time.deltaTime;
         }
 
-     
+        // Alla (både server och klienter) uppdaterar sin egen UI-text
+        // FloorToInt förhindrar att tiden avrundas uppåt i förtid
+        //print(timer.Value);
+        int minutes = Mathf.FloorToInt(timer.Value / 60f);
+        int seconds = Mathf.FloorToInt(timer.Value % 60f);
 
-        if (timerText != null)
-        {
-            int minutes = Mathf.FloorToInt(timer / 60);
-            int seconds = Mathf.FloorToInt(timer % 60);
-
-            print(minutes + ":" + seconds);
-            timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
-            print("Putting upp text");
-        }
+        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
-
-   
 }
+

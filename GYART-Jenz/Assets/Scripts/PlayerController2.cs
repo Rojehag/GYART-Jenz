@@ -4,6 +4,7 @@ using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Timer))]
 public class PlayerController2 : NetworkBehaviour
@@ -163,6 +164,10 @@ public class PlayerController2 : NetworkBehaviour
 
     void Start()
     {
+        if(IsClient && !IsOwner)
+        {
+            //NetworkManager.
+        }
         //Getting Components
         rigidbody = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -368,7 +373,7 @@ public class PlayerController2 : NetworkBehaviour
         }
         else
         {
-            StartTimerRpc();   
+            StartTimerRpc(true);   
         }
 
         CheckIfPlayerRespawn();
@@ -378,14 +383,14 @@ public class PlayerController2 : NetworkBehaviour
     }
 
     [Rpc(SendTo.Server)]
-    private void StartTimerRpc()
+    private void StartTimerRpc(bool value)
     {
-        PlayerStartTimerRpc();
+        PlayerStartTimerRpc(value);
     }
     [Rpc(SendTo.ClientsAndHost)]
-    private void PlayerStartTimerRpc()
+    private void PlayerStartTimerRpc(bool value)
     {
-        GetComponent<Timer>().timerRunning.Value = true;
+        GetComponent<Timer>().timerRunning.Value = value;
         print("Timer started");
     }
 
@@ -638,6 +643,8 @@ public class PlayerController2 : NetworkBehaviour
         {
             isBeingDragged = true;
 
+            
+
             // Drag this player towards the other player at drag speed
             float dragVelocityX = toOther.x * (moveSpeed * dragSpeedMultiplier);
             rigidbody.linearVelocity = new Vector2(dragVelocityX, rigidbody.linearVelocity.y);
@@ -651,6 +658,8 @@ public class PlayerController2 : NetworkBehaviour
         }
 
         isBeingDragged = false;
+
+        
 
         // CASE 2: I am walking away, and the other player is standing still
         // -> I am dragging the partner with me!
@@ -807,5 +816,33 @@ public class PlayerController2 : NetworkBehaviour
         }
     }
 
-    
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Finish"))
+        {
+            FinishGameRpc();
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    private void FinishGameRpc()
+    {
+        GameFinishedRpc();
+    }
+    [Rpc(SendTo.ClientsAndHost)]
+    private void GameFinishedRpc()
+    {
+        StartCoroutine(GameDone());
+    }
+
+    IEnumerator GameDone()
+    {
+        print("Victory!");
+        StartTimerRpc(false);
+        yield return new WaitForSeconds(7f);
+
+        MoveClientRpc();
+
+    }
+
 }
