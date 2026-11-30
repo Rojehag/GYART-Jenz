@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.Netcode.Transports.UTP;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,6 +10,10 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Timer))]
 public class PlayerController2 : NetworkBehaviour
 {
+
+    GameObject networkManager;
+
+
     //Object for groundCheck
     GameObject groundCheck;
 
@@ -166,7 +171,12 @@ public class PlayerController2 : NetworkBehaviour
     {
         if(IsClient && !IsOwner)
         {
-            //NetworkManager.
+            networkManager = GameObject.FindGameObjectWithTag("NetworkManager");
+            if(networkManager != null)
+            {
+                networkManager.GetComponent<UnityTransport>().ConnectionData.Address = "192.168.1.179";
+                networkManager.GetComponent<UnityTransport>().ConnectionData.Port = 7777;
+            }
         }
         //Getting Components
         rigidbody = GetComponent<Rigidbody2D>();

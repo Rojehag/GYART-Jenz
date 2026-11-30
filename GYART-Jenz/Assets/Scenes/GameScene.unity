@@ -511,6 +511,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1937031685685330631, guid: 8e9f5b6bb13a0af49922c5d3acce884c, type: 3}
+      propertyPath: ConnectionData.Address
+      value: 192.168.1.179
+      objectReference: {fileID: 0}
+    - target: {fileID: 1937031685685330631, guid: 8e9f5b6bb13a0af49922c5d3acce884c, type: 3}
+      propertyPath: ConnectionData.ServerListenAddress
+      value: 0.0.0.0
+      objectReference: {fileID: 0}
     - target: {fileID: 2201550639582535379, guid: 8e9f5b6bb13a0af49922c5d3acce884c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.3727
@@ -554,6 +562,10 @@ PrefabInstance:
     - target: {fileID: 3410823707740581625, guid: 8e9f5b6bb13a0af49922c5d3acce884c, type: 3}
       propertyPath: m_Name
       value: Network manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3410823707740581625, guid: 8e9f5b6bb13a0af49922c5d3acce884c, type: 3}
+      propertyPath: m_TagString
+      value: NetworkManager
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
